@@ -1,6 +1,7 @@
 import { useState } from "react";
 import RepetitionExercise from "./components/RepetitionExercise";
 import DurationExercise from "./components/DurationExercise";
+import RunningExercise from "./components/RunningExercise";
 import "./App.css";
 
 const exercises = [
@@ -8,7 +9,7 @@ const exercises = [
   { name: "Sit-Ups", type: "repetition" },
   { name: "Pull-Ups", type: "repetition" },
   { name: "Plank", type: "duration" },
-  { name: "Running", type: "duration" },
+  { name: "Running", type: "running" },
   { name: "Jump Rope", type: "duration" },
 ];
 
@@ -38,6 +39,8 @@ const App = () => {
     );
   } else if (selected.type === "repetition") {
     screen = <RepetitionExercise name={selected.name} />;
+  } else if (selected.type === "running") {
+    screen = <RunningExercise name={selected.name} />;
   } else {
     screen = <DurationExercise name={selected.name} />;
   }

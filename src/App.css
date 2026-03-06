@@ -59,6 +59,11 @@
   color: #fff;
 }
 
+.exercise-btn.running {
+  background-color: #f7a034;
+  color: #fff;
+}
+
 .badge {
   font-size: 0.7rem;
   text-transform: uppercase;
@@ -110,6 +115,30 @@
 
 .button-group button:last-child {
   background-color: #e05252;
+}
+
+/* ── Laps ── */
+.laps {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.laps h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.laps ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.laps li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: 1rem;
+  color: #444;
 }
 
 /* ── Back button ── */
