@@ -158,3 +158,35 @@
 .back-btn:hover {
   background: #f0f0f0;
 }
+
+/* ── Nav buttons (Suggested / Home) ── */
+.nav-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.nav-btn {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+.nav-btn:hover {
+  opacity: 0.85;
+}
+
+.suggested-btn {
+  background-color: #34c278;
+  color: #fff;
+}
+
+.home-btn {
+  background-color: #888;
+  color: #fff;
+}

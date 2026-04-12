@@ -1,60 +1,32 @@
-import { useState } from "react";
+import { Routes, Route, useParams } from "react-router-dom";
+import Home from "./components/Home";
 import RepetitionExercise from "./components/RepetitionExercise";
 import DurationExercise from "./components/DurationExercise";
 import RunningExercise from "./components/RunningExercise";
+import { exercises } from "./data/exercises";
 import "./App.css";
 
-const exercises = [
-  { name: "Push-Ups", type: "repetition" },
-  { name: "Sit-Ups", type: "repetition" },
-  { name: "Pull-Ups", type: "repetition" },
-  { name: "Plank", type: "duration" },
-  { name: "Running", type: "running" },
-  { name: "Jump Rope", type: "duration" },
-];
+const ExerciseRoute = () => {
+  const { id } = useParams();
+  const exercise = exercises.find((e) => e.id === id);
+  const suggested = exercises.find((e) => e.id === exercise?.suggested);
 
-const App = () => {
-  const [selected, setSelected] = useState(null);
+  if (!exercise) return <div className="menu-screen"><p>Exercise not found.</p></div>;
 
-  let screen;
-
-  if (selected === null) {
-    screen = (
-      <div className="menu-screen">
-        <h1>Exercise App</h1>
-        <p>Select an exercise to begin:</p>
-        <div className="exercise-list">
-          {exercises.map((exercise) => (
-            <button
-              key={exercise.name}
-              className={`exercise-btn ${exercise.type}`}
-              onClick={() => setSelected(exercise)}
-            >
-              {exercise.name}
-              <span className="badge">{exercise.type}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  } else if (selected.type === "repetition") {
-    screen = <RepetitionExercise name={selected.name} />;
-  } else if (selected.type === "running") {
-    screen = <RunningExercise name={selected.name} />;
-  } else {
-    screen = <DurationExercise name={selected.name} />;
-  }
-
-  return (
-    <div className="app">
-      {selected !== null && (
-        <button className="back-btn" onClick={() => setSelected(null)}>
-          ← Back to Menu
-        </button>
-      )}
-      {screen}
-    </div>
-  );
+  if (exercise.type === "repetition")
+    return <RepetitionExercise key={exercise.id} exercise={exercise} suggested={suggested} />;
+  if (exercise.type === "running")
+    return <RunningExercise key={exercise.id} exercise={exercise} suggested={suggested} />;
+  return <DurationExercise key={exercise.id} exercise={exercise} suggested={suggested} />;
 };
+
+const App = () => (
+  <div className="app">
+    <Routes>
+      <Route path="/" element={<Home exercises={exercises} />} />
+      <Route path="/exercise/:id" element={<ExerciseRoute />} />
+    </Routes>
+  </div>
+);
 
 export default App;

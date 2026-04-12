@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
-const DurationExercise = ({ name }) => {
+const DurationExercise = ({ exercise, suggested }) => {
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(false);
   const intervalRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (running) {
@@ -17,7 +19,6 @@ const DurationExercise = ({ name }) => {
   }, [running]);
 
   const pad = (num) => String(num).padStart(2, "0");
-
   const minutes = Math.floor(seconds / 60);
   const displaySeconds = seconds % 60;
 
@@ -28,7 +29,7 @@ const DurationExercise = ({ name }) => {
 
   return (
     <div className="exercise-screen">
-      <h2>{name}</h2>
+      <h2>{exercise.name}</h2>
       <p className="counter">
         {pad(minutes)}:{pad(displaySeconds)}
       </p>
@@ -37,6 +38,19 @@ const DurationExercise = ({ name }) => {
           {running ? "Stop" : "Start"}
         </button>
         <button onClick={handleReset}>Reset</button>
+      </div>
+      <div className="nav-buttons">
+        {suggested && (
+          <button
+            className="nav-btn suggested-btn"
+            onClick={() => navigate(`/exercise/${suggested.id}`, { replace: true })}
+          >
+            Try: {suggested.name}
+          </button>
+        )}
+        <button className="nav-btn home-btn" onClick={() => navigate("/")}>
+          Home
+        </button>
       </div>
     </div>
   );
